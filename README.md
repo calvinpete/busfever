@@ -6,6 +6,11 @@ Play it at **https://calvinpete.github.io/busfever/**. On Android, open it once 
 
 ## Files
 
-- `index.html`: the whole game (uses three.js from cdnjs)
+- `index.html`: the whole game
+- `vendor/`: the 3D engine (three.js r128) and the font (Lilita One), so nothing loads from other sites. To update one, give the file a new name and change it in `index.html` and `sw.js`.
 - `manifest.webmanifest`, `icon-*.png`: let phones install it as an app
 - `sw.js`: offline support, keeps the game, the 3D engine and the font after the first launch
+
+## PocketTruth Games
+
+https://play.pockettruth.me/busfever/ will serve a copy of this repo, taken by hand when a version is ready, so changes here do not reach it by themselves. The Pause menu shows an "All games" link there and nowhere else.
