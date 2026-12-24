@@ -10,9 +10,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Lilita One";font-display:swap;src:url(vendor/lilita-one-latin.woff2) format("woff2")}
 /* VOICE: glossy toy puzzle, matching the reference recording
    IDEA: tiled plaza with a looping crowd track, a dark bay road, a pale blue-grey lot of chunky minibuses
    PICTURE: full-screen 3D scene, UI floats on top
@@ -61,6 +61,7 @@ body{background:#c8cfdc;font-family:"Lilita One",system-ui,sans-serif;color:#1f2
 .gb.yellow{background:linear-gradient(#ffe066,#ffb703);box-shadow:inset 0 -5px 0 #c78400}
 .gb.grey{background:linear-gradient(#c3c9d4,#8f97a6);box-shadow:inset 0 -5px 0 #6d7585}
 .gb:active{transform:translateY(2px)}
+.all{display:block;margin-top:14px;padding:10px;text-align:center;color:#fff;font-size:20px}
 .seg{display:flex;gap:6px;margin:6px 0}
 .seg button{flex:1;border:0;border-radius:12px;padding:9px 2px;font:17px "Lilita One";color:#1f2d55;background:#e7eefb;box-shadow:inset 0 -4px 0 #c3d0ea;cursor:pointer}
 .seg button.cur{background:#ffd23f;box-shadow:inset 0 -4px 0 #c78400}
@@ -87,13 +88,16 @@ body{background:#c8cfdc;font-family:"Lilita One",system-ui,sans-serif;color:#1f2
 <div id="tip"></div>
 <canvas id="conf"></canvas>
 <div id="ov"><div class="panel" id="panel"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="vendor/three-r128.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+
+// The page of game tiles is one folder up on PocketTruth Games. Other hosts have no such page, so no link.
+const HUB=['play.pockettruth.me','localhost'].includes(location.hostname);
 
 /* ================= constants ================= */
 const COLORS=['#f0262e','#2a6ff0','#ffc414','#34c23d','#8f3ff5','#ff7fd4','#ff7a1a','#20c7e8'];
@@ -662,7 +666,7 @@ function stuck(){
 function pauseMenu(){
  paused=true;over=true;
  $('#panel').innerHTML=`<div class="hd ol">PAUSED</div><div class="box">Take a break. Your level is waiting.</div>
-  <div class="btns"><button class="gb grey" id="rst">RESTART</button><button class="gb green" id="res">RESUME</button></div>`;
+  <div class="btns"><button class="gb grey" id="rst">RESTART</button><button class="gb green" id="res">RESUME</button></div>${HUB?'<a class="all" href="../">All games</a>':''}`;
  $('#ov').classList.add('on');
  $('#rst').onclick=()=>{closeOv();start(L)};$('#res').onclick=closeOv;
 }
